@@ -21,8 +21,8 @@ body {
   line-height: 1.7;
 }
 
-/* Animated star field (assets/js/starfield.js), fixed behind all content */
-.starfield {
+/* Animated deep-field fly-through (assets/js/flythrough.js), fixed behind all content */
+.bg-flythrough {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -271,10 +271,7 @@ body {
 .hero {
   padding-top: 5rem;
   padding-bottom: 4rem;
-  background:
-    /* velo scuro per rendere leggibile il testo */
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
-    url("images/Abell_S1063.jpg") center/cover no-repeat;
+  background: transparent; /* the fly-through background shows through */
 }
 
 

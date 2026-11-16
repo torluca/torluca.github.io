@@ -21,7 +21,7 @@
   var Z_FAR = 14, Z_NEAR = 0.25;     // depth range in arbitrary units
   var SPEED = 0.22;                  // units per second: ~1 minute to cross the volume
   var FADE_FAR = 3, FADE_NEAR = 1.1;
-  var SPRITE = 128;
+  var SPRITE = 256, K = SPRITE / 128;   // sprite resolution, and its scale relative to 128 px
 
   // deterministic pseudo-random numbers so the sky is the same on every visit
   var seed = 20251212;
@@ -60,16 +60,16 @@
   }
   function spiral(arms, wind) {
     var g = blankSprite();
-    glow(g, 0, 0, SPRITE * 0.46, BLUE, 0.16);
+    glow(g, 0, 0, SPRITE * 0.46, BLUE, 0.22);
     for (var a = 0; a < arms; a++) {
       var phase = (a / arms) * 6.2832;
       for (var k = 0; k < 150; k++) {
         var f = k / 150;
         var r = SPRITE * (0.06 + 0.38 * f);
         var th = phase + wind * Math.log(1 + 6 * f) + gauss() * 0.16;
-        var x = r * Math.cos(th) + gauss() * 2, y = r * Math.sin(th) + gauss() * 2;
+        var x = r * Math.cos(th) + gauss() * 2 * K, y = r * Math.sin(th) + gauss() * 2 * K;
         var hot = rand() < 0.07;
-        glow(g, x, y, hot ? 3.2 : 2.2 + 3 * (1 - f), hot ? PINK : BLUE, (hot ? 0.5 : 0.22) * (1 - 0.6 * f));
+        glow(g, x, y, (hot ? 3.2 : 2.2 + 3 * (1 - f)) * K, hot ? PINK : BLUE, (hot ? 0.6 : 0.3) * (1 - 0.6 * f));
       }
     }
     glow(g, 0, 0, SPRITE * 0.15, CORE, 0.9);
@@ -95,11 +95,11 @@
     g.y = (rand() * 2 - 1) * 1.15 * (H / 2 / focal) * z;
     var type = rand();
     g.sprite = type < 0.22 ? 0 : type < 0.8 ? 1 + Math.floor(rand() * 4) : 5 + Math.floor(rand() * 2);
-    g.size = 0.09 + 0.38 * rand() * rand();            // intrinsic size in scene units
+    g.size = 0.22 + 0.75 * rand() * rand();            // intrinsic size in scene units
     g.q = g.sprite === 0 ? 0.55 + 0.45 * rand() : 0.18 + 0.82 * rand();   // inclination
     g.angle = rand() * 6.2832;
     g.spin = (rand() - 0.5) * 0.02;
-    g.a = 0.45 + 0.4 * rand();
+    g.a = 0.65 + 0.35 * rand();
     return g;
   }
 
@@ -111,7 +111,7 @@
     canvas.height = Math.round(H * dpr);
     focal = Math.max(W, H) * 0.9;
     seed = 20251212;
-    var n = Math.max(140, Math.min(420, Math.round((W * H) / 3200)));
+    var n = Math.max(110, Math.min(320, Math.round((W * H) / 4200)));
     galaxies = [];
     for (var i = 0; i < n; i++) {
       // uniform in volume of the frustum: more galaxies far away

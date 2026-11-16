@@ -16,4 +16,8 @@
     <loc>https://torluca.github.io/sps.html</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://torluca.github.io/galsbi.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>

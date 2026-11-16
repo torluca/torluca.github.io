@@ -21,14 +21,36 @@ body {
   line-height: 1.7;
 }
 
-/* Animated deep-field fly-through (assets/js/flythrough.js), fixed behind all content */
-.bg-flythrough {
+/* Animated background: the real Hubble Ultra Deep Field, slowly zooming and
+   drifting behind all content. Image: NASA, ESA, S. Beckwith (STScI) and the
+   HUDF Team (esahubble.org/images/heic0406a). */
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: -1;
   pointer-events: none;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("../images/hudf.jpg") center / cover no-repeat;
+  transform-origin: 60% 45%;
+  animation: deep-field-zoom 150s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes deep-field-zoom {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.6) translate3d(-3%, 2%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
 }
 
 /* Layout di base */

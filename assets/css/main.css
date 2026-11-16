@@ -511,6 +511,10 @@ h3 {
   gap: 1rem;
 }
 
+.footer-right {
+  text-align: right;
+}
+
 /* Sezioni libro con immagine affiancata */
 .section-with-image {
   display: grid;

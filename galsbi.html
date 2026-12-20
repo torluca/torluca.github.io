@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GalSBI-SPS sampler – Luca Tortorelli</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Watch a patch of sky being built, step by step, from galaxies sampled with the GalSBI-SPS galaxy population model."
+    />
+    <link rel="canonical" href="https://torluca.github.io/galsbi.html" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">
+          <a href="index.html" data-home>Luca&nbsp;Tortorelli</a>
+        </div>
+
+        <nav class="main-nav">
+          <a href="index.html#about" data-home data-i18n="nav.about">About</a>
+          <a href="index.html#research" data-home data-i18n="nav.research">Research</a>
+          <a href="index.html#codes" data-home data-i18n="nav.codes">Codes</a>
+          <a href="index.html#publications" data-home data-i18n="nav.publications">Publications</a>
+          <a href="index.html#outreach" data-home data-i18n="nav.outreach">Outreach</a>
+          <a href="index.html#contact" data-home data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="lang-switch">
+          <a href="?lang=it" class="lang-btn" id="lang-btn" aria-label="Italiano">
+            <span class="flag" id="lang-flag">🇮🇹</span>
+            <span class="lang-code" id="lang-code">IT</span>
+          </a>
+        </div>
+
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="section sps-intro">
+        <div class="container">
+          <p class="hero-kicker" data-i18n="kicker">Interactive · Galaxy population model</p>
+          <h1 data-i18n="title">Sampling a universe of galaxies with GalSBI-SPS</h1>
+          <p data-i18n="intro"></p>
+        </div>
+      </section>
+
+      <section class="section section-alt sps-app">
+        <div class="container">
+          <p class="sps-status" id="gs-status" role="status" data-i18n="loading">Loading the galaxy catalogue…</p>
+
+          <div class="gs-stage" id="gs-stage" hidden>
+            <div class="gs-toolbar">
+              <button type="button" class="sps-chip" id="gs-new" data-i18n="btn.new">Draw a new patch</button>
+              <button type="button" class="sps-chip" id="gs-replay" data-i18n="btn.replay">Replay</button>
+              <button type="button" class="sps-chip" id="gs-pause" data-i18n="btn.pause">Pause</button>
+              <span class="sps-legend">
+                <span class="sps-legend-item"><span class="sps-swatch gs-dot" style="background:#2f95d6"></span><span data-i18n="lg.blue"></span></span>
+                <span class="sps-legend-item"><span class="sps-swatch gs-dot" style="background:#e0524d"></span><span data-i18n="lg.red"></span></span>
+              </span>
+              <span class="gs-count" id="gs-count" aria-live="off"></span>
+            </div>
+
+            <div class="gs-layout">
+              <ol class="gs-steps">
+                <li id="gs-step-1"><strong data-i18n="step1.t"></strong><span data-i18n="step1.d"></span></li>
+                <li id="gs-step-2"><strong data-i18n="step2.t"></strong><span data-i18n="step2.d"></span></li>
+                <li id="gs-step-3"><strong data-i18n="step3.t"></strong><span data-i18n="step3.d"></span></li>
+                <li id="gs-step-4"><strong data-i18n="step4.t"></strong><span data-i18n="step4.d"></span></li>
+                <li id="gs-step-5"><strong data-i18n="step5.t"></strong><span data-i18n="step5.d"></span></li>
+                <li id="gs-step-6"><strong data-i18n="step6.t"></strong><span data-i18n="step6.d"></span></li>
+              </ol>
+
+              <div class="gs-panels">
+                <figure class="gs-panel is-pending">
+                  <figcaption class="sps-fig-title" data-i18n="p.zm"></figcaption>
+                  <div class="gs-canvas" id="p-zm"></div>
+                </figure>
+                <figure class="gs-panel is-pending">
+                  <figcaption class="sps-fig-title" data-i18n="p.sfr"></figcaption>
+                  <div class="gs-canvas" id="p-sfr"></div>
+                </figure>
+                <figure class="gs-panel is-pending">
+                  <figcaption class="sps-fig-title" data-i18n="p.size"></figcaption>
+                  <div class="gs-canvas" id="p-size"></div>
+                </figure>
+                <figure class="gs-panel is-pending">
+                  <figcaption class="sps-fig-title" data-i18n="p.dust"></figcaption>
+                  <div class="gs-canvas" id="p-dust"></div>
+                </figure>
+                <figure class="gs-panel is-pending">
+                  <figcaption class="sps-fig-title" data-i18n="p.cm"></figcaption>
+                  <div class="gs-canvas" id="p-cm"></div>
+                </figure>
+                <figure class="gs-panel gs-panel-sky is-pending">
+                  <figcaption class="sps-fig-title" data-i18n="p.sky"></figcaption>
+                  <div class="gs-canvas" id="gs-sky"></div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="sps-tip" id="gs-tip" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 data-i18n="about.title">About this catalogue</h2>
+          <p data-i18n-html="about.p1"></p>
+          <p data-i18n-html="about.p2"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Luca Tortorelli</span>
+        <span class="footer-right">Background: <a href="https://esahubble.org/images/heic0406a/" target="_blank" rel="noopener">Hubble Ultra Deep Field</a> (NASA, ESA, S. Beckwith (STScI) and the HUDF Team). Built with GitHub Pages.</span>
+      </div>
+    </footer>
+
+    <script src="assets/js/galsbi-sampler.js" defer></script>
+  </body>
+</html>
